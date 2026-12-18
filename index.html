@@ -1,21 +1,22 @@
-﻿<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Canais YouTube</title>
+﻿<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canais YouTube</title>
 <style>
-body{margin:0;background:#050b14;color:#7ff9ff;font-family:Segoe UI,Arial,sans-serif;padding:40px}
-h1{font-weight:300;letter-spacing:4px;text-shadow:0 0 12px #00e5ff}
-h2{color:#00e5ff;font-weight:400;margin-top:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
-.card{display:flex;align-items:center;justify-content:center;height:140px;border:1px solid #00e5ff;border-radius:14px;color:#e0fdff;text-decoration:none;font-size:20px;background:linear-gradient(135deg,#0a1a2e,#06101c);box-shadow:0 0 14px rgba(0,229,255,.25);transition:.2s}
-.card:hover,.card:focus{transform:scale(1.05);box-shadow:0 0 28px #00e5ff}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#0b2236,#03060d);color:#cffaff;font-family:Segoe UI,Arial,sans-serif;padding:48px;box-sizing:border-box}
+h1{font-weight:300;letter-spacing:6px;color:#00e5ff;text-shadow:0 0 14px #00e5ff;margin:0 0 8px}
+#crumb{color:#5ee7ff;opacity:.7;margin-bottom:28px;font-size:14px;letter-spacing:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.c{height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;box-sizing:border-box;border:1px solid #1fb6cc;border-radius:16px;background:linear-gradient(135deg,#0c2034,#060e1a);font-size:22px;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.c.sel{transform:scale(1.08);border-color:#00e5ff;color:#fff;box-shadow:0 0 30px #00e5ff,inset 0 0 18px rgba(0,229,255,.25)}
+.hint{margin-top:36px;font-size:13px;opacity:.5}
 </style></head><body>
-<h1>CANAIS YOUTUBE</h1>
-<h2>Tecnologia</h2>
-<div class="grid">
-<a class="card" href="https://www.youtube.com/@canaltech" target="_blank">Canaltech</a>
-<a class="card" href="https://www.youtube.com/@ManualdoUsuario" target="_blank">Manual do Usuário</a>
-<a class="card" href="https://www.youtube.com/@tecmundo" target="_blank">TecMundo</a>
-<a class="card" href="https://www.youtube.com/@diolinux" target="_blank">Diolinux</a>
-<a class="card" href="https://www.youtube.com/@AkitaOnRails" target="_blank">Akita</a>
-</div>
-</body></html>
+<h1>CANAIS YOUTUBE</h1><div id="crumb"></div><div id="g" class="grid"></div>
+<div class="hint">Setas: mover · Enter: abrir · Esc/Voltar: voltar</div>
+<script>
+var G=[{n:"Tecnologia",c:[["Canaltech","canaltech"],["Manual do Usuário","ManualdoUsuario"],["TecMundo","tecmundo"],["Diolinux","diolinux"],["Akita","AkitaOnRails"]]}];
+var lvl=0,gi=0,s=0,el=document.getElementById("g");
+function items(){return lvl==0?G.map(function(x){return x.n}):G[gi].c.map(function(x){return x[0]})}
+function cols(){return Math.max(1,Math.floor(el.clientWidth/264))}
+function draw(){document.getElementById("crumb").textContent=lvl==0?"GRUPOS":"GRUPOS / "+G[gi].n.toUpperCase();el.innerHTML="";items().forEach(function(t,i){var d=document.createElement("div");d.className="c"+(i==s?" sel":"");d.textContent=t;d.onclick=function(){s=i;act()};el.appendChild(d)})}
+function act(){if(lvl==0){gi=s;lvl=1;s=0}else{window.open("https://www.youtube.com/@"+G[gi].c[s][1],"_blank")}draw()}
+document.addEventListener("keydown",function(e){var n=items().length,k=e.key;if(k=="ArrowRight")s=(s+1)%n;else if(k=="ArrowLeft")s=(s+n-1)%n;else if(k=="ArrowDown")s=Math.min(n-1,s+cols());else if(k=="ArrowUp")s=Math.max(0,s-cols());else if(k=="Enter"){act();e.preventDefault();return}else if(k=="Escape"||k=="Backspace"){if(lvl==1){lvl=0;s=gi}}else return;e.preventDefault();draw()});
+draw();
+</script></body></html>
