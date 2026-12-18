@@ -1,0 +1,93 @@
+<Window x:Class="CanaisYouTube.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Canais YouTube" Width="1200" Height="720" MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen" PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <Color x:Key="Cyan">#00E5FF</Color>
+        <SolidColorBrush x:Key="CyanBrush" Color="{StaticResource Cyan}"/>
+
+        <Style x:Key="CardItem" TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="14"/>
+            <Setter Property="Focusable" Value="True"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Setter Property="RenderTransform">
+                <Setter.Value><ScaleTransform ScaleX="1" ScaleY="1"/></Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Card" Width="{Binding W}" Height="{Binding H}" CornerRadius="18"
+                                Background="#FF0C1830" BorderBrush="#33FFFFFF" BorderThickness="1.5"
+                                Cursor="Hand" ClipToBounds="True">
+                            <Grid>
+                                <Image Source="{Binding Img}" Stretch="UniformToFill"/>
+                                <Border Background="#B3000000"/>
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12,0">
+                                    <TextBlock Text="{Binding Title}" Foreground="White" FontSize="26"
+                                               FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Subtitle}" Foreground="#FF7FB8C8" FontSize="15"
+                                               Margin="0,8,0,0" TextAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource CyanBrush}"/>
+                                <Setter TargetName="Card" Property="BorderThickness" Value="3"/>
+                                <Setter TargetName="Card" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#00E5FF" BlurRadius="40" ShadowDepth="0" Opacity="0.95"/>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value><ScaleTransform ScaleX="1.12" ScaleY="1.12"/></Setter.Value>
+                                </Setter>
+                                <Setter Property="Panel.ZIndex" Value="10"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource CyanBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.Background>
+            <RadialGradientBrush Center="0.5,0.0" RadiusX="1.1" RadiusY="1.1">
+                <GradientStop Color="#FF0B2447" Offset="0"/>
+                <GradientStop Color="#FF050B1A" Offset="0.6"/>
+                <GradientStop Color="#FF000000" Offset="1"/>
+            </RadialGradientBrush>
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Margin="40,28,40,0">
+            <Button x:Name="BackButton" Content="◀  Voltar" HorizontalAlignment="Left"
+                    Padding="18,8" FontSize="16" Foreground="{StaticResource CyanBrush}"
+                    Background="Transparent" BorderBrush="{StaticResource CyanBrush}"
+                    Visibility="Collapsed" Focusable="False" Click="Back_Click"/>
+            <TextBlock x:Name="TitleText" Text="Canais YouTube" HorizontalAlignment="Center"
+                       Foreground="{StaticResource CyanBrush}" FontSize="38" FontWeight="Bold">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="#00E5FF" BlurRadius="20" ShadowDepth="0" Opacity="0.7"/>
+                </TextBlock.Effect>
+            </TextBlock>
+        </Grid>        <ListBox x:Name="List" Grid.Row="1" Background="Transparent" BorderThickness="0"
+                 ItemContainerStyle="{StaticResource CardItem}" HorizontalAlignment="Center"
+                 VerticalAlignment="Center" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 PreviewMouseLeftButtonUp="List_MouseUp">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate><WrapPanel Orientation="Horizontal" MaxWidth="1160"/></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+        </ListBox>
+
+        <TextBlock Grid.Row="2" Margin="0,0,0,18" HorizontalAlignment="Center" Foreground="#FF5F8796" FontSize="14"
+                   Text="Setas: navegar   •   Enter: abrir   •   Esc / Backspace: voltar"/>
+    </Grid>
+</Window>
