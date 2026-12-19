@@ -1,15 +1,15 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canais YouTube</title><style>
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#0b2447,#000);color:#fff;font-family:Segoe UI,Arial,sans-serif;padding:40px;box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#0b2447,#000);color:#fff;font-family:Segoe UI,Arial,sans-serif;padding:20px;box-sizing:border-box}
 h1{font-weight:300;letter-spacing:6px;color:#00e5ff;text-shadow:0 0 14px #00e5ff;margin:0 0 6px}
 #crumb{color:#5ee7ff;opacity:.7;margin-bottom:24px;font-size:14px;letter-spacing:2px}
-.g{display:flex;flex-wrap:wrap;gap:24px}
+.g{display:flex;flex-wrap:wrap;gap:24px}.bar{margin-bottom:12px}.bar button{background:#0c2034;color:#5ee7ff;border:1px solid #1fb6cc;border-radius:8px;padding:6px 14px;margin-right:8px;cursor:pointer;font-size:14px}
 .c{width:260px;height:150px;border-radius:18px;border:2px solid #ffffff33;background-size:cover;background-position:center;position:relative;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .c span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(0,0,0,.7);font-size:20px;padding:10px;box-sizing:border-box}
 .c.s{width:150px;height:130px}
 .c.sel{transform:scale(1.12);border-color:#00e5ff;box-shadow:0 0 30px #00e5ff}
 .h{margin-top:30px;font-size:13px;opacity:.5}
 </style></head><body>
-<h1>CANAIS YOUTUBE</h1><div id="crumb"></div><div id="g" class="g"></div>
+<h1>CANAIS YOUTUBE</h1><div class="bar"><button onclick="setZ(z-0.1)">-</button><button onclick="setZ(z+0.1)">+</button><button onclick="fsT()">Tela cheia</button></div><div id="crumb"></div><div id="g" class="g"></div>
 <div class="h">Setas: navegar - Enter: abrir - Esc/Backspace: voltar</div>
 <script>var G=[{n:"Novelinhas de Frutas",b:"bg_novelinhas",c:[["Fruti Novelas","UCLUppi-GkXhYbDYlp-hlquw"],["Novelinha das frutas","UCV1Td6Q3zpa9bs0HSwsRC8A"],["Fruta Drama","UClvGHurN2ZlF-nsH_ZBXpuw"],["Serie de Frutas","UC4x54GkPxtyplzYmSCTUs2A"],["novela de frutas","UCD2maU4tA8-oAGIbBirMkJw"]]},{n:"Lan\u00e7amentos de Streams",b:"bg_lancamentos",c:[["Netflix Brasil","UCc1l5mTmAv2GC_PXrBpqyKQ"],["Invas\u00e3o - Dimas","UC4faEZ010FKfB4HMAgD2Hzw"],["Megaflix","UCOKtMAd1c-Kl0ycEqbm9_Dg"],["Noite de Filmes","UCQDVoD6MryrEDIJoRndD25Q"],["NetMovies A\u00e7\u00e3o","UCSkBHTQr29FdMU8klx-yFCg"]]},{n:"Tecnologia",b:"bg_tecnologia",c:[["Canaltech","UC_bXJnsgwOqEPA_-6N6faKw"],["Manual do Usu\u00e1rio","UCRpxHLcLEzLxRcI7YsWvVuw"],["TecMundo","UCdmGjywrxeOPfC7vDllmSgQ"],["Diolinux","UCEf5U1dB5a2e2S-XUlnhxSA"],["Akita","UCib793mnUOhWymCh2VJKplQ"]]}];
 var lvl=0,gi=0,s=0,el=document.getElementById("g");
@@ -17,5 +17,6 @@ function draw(){document.getElementById("crumb").textContent=lvl==0?"GRUPOS":"GR
 function act(){if(lvl==0){gi=s;lvl=1;s=0}else window.open("https://www.youtube.com/channel/"+G[gi].c[s][1],"_blank");draw()}
 document.addEventListener("keydown",function(e){var n=lvl==0?G.length:G[gi].c.length,k=e.key,c=Math.max(1,Math.floor(el.clientWidth/(lvl?174:284)));if(k=="ArrowRight")s=(s+1)%n;else if(k=="ArrowLeft")s=(s+n-1)%n;else if(k=="ArrowDown")s=Math.min(n-1,s+c);else if(k=="ArrowUp")s=Math.max(0,s-c);else if(k=="Enter"){act();e.preventDefault();return}else if(k=="Escape"||k=="Backspace"){if(lvl==1){lvl=0;s=gi}}else return;e.preventDefault();draw()});
 document.addEventListener("click",fs,{once:true});document.addEventListener("keydown",fs,{once:true});function fs(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){})}
+var z=parseFloat(localStorage.getItem("cyz"))||1;function setZ(v){z=Math.round(Math.min(2,Math.max(0.5,v))*10)/10;el.style.zoom=z;try{localStorage.setItem("cyz",z)}catch(e){}}function fsT(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}document.addEventListener("keydown",function(e){if(e.key=="+"||e.key=="=")setZ(z+0.1);else if(e.key=="-")setZ(z-0.1)});setZ(z);
 draw();
 </script></body></html>
